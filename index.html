@@ -771,15 +771,25 @@ body.dark .entry-page .form-group textarea:not(:placeholder-shown) {
     "
   >
 
-  <label style="
+   <label style="
     margin:18px 0;
-    font-size:16px;
+    font-size:20px;
     display:flex;
     align-items:center;
-    gap:8px;
+    justify-content:center;
+    gap:16px;
+    font-weight:600;
   ">
-    <input type="checkbox" id="savePassword">
-    이 기기에 비밀번호 저장
+    <input
+      type="checkbox"
+      id="savePassword"
+      style="
+        width:38px;
+        height:38px;
+        accent-color:#287f83;
+        flex-shrink:0;
+      ">
+    비번 저장
   </label>
 
   <button onclick="unlockApp()" style="
@@ -792,6 +802,14 @@ body.dark .entry-page .form-group textarea:not(:placeholder-shown) {
     font-size:20px;
     font-weight:bold;
   ">확인</button>
+
+  <div id="lockError" style="
+    min-height:22px;
+    margin-top:12px;
+    color:#d32f2f;
+    font-size:14px;
+    font-weight:600;
+  "></div>
 
 </div>
 
@@ -1574,8 +1592,94 @@ fontPlus.addEventListener("click", function() {
 setTheme(localStorage.getItem("passwordTheme") || "light");
 updateFontSize();
 
-// 최초 실행
-document.addEventListener("DOMContentLoaded", loadData);
+// =========================
+// 프로그램 시작 비밀번호 잠금
+// =========================
+
+const APP_UNLOCK_PASSWORD = "2925";
+const APP_SESSION_KEY = "passwordAppAuthenticated";
+const APP_REMEMBER_KEY = "passwordAppRememberDevice";
+
+// 비밀번호 확인
+function unlockApp() {
+
+  const input = document.getElementById("unlockPassword");
+  const remember = document.getElementById("savePassword");
+  const error = document.getElementById("lockError");
+
+  if (input.value !== APP_UNLOCK_PASSWORD) {
+
+    error.textContent = "비밀번호가 올바르지 않습니다.";
+    input.value = "";
+    input.focus();
+    return;
+
+  }
+
+  // 현재 탭에서 인증 유지
+  sessionStorage.setItem(APP_SESSION_KEY, "1");
+
+  // 비번 저장 체크 여부
+  if (remember.checked) {
+
+    localStorage.setItem(APP_REMEMBER_KEY, "1");
+
+  } else {
+
+    localStorage.removeItem(APP_REMEMBER_KEY);
+
+  }
+
+  openPasswordProgram();
+
+}
+
+// 잠금 화면 닫기
+function openPasswordProgram() {
+
+  document.getElementById("lockScreen").style.display = "none";
+
+  loadData();
+
+}
+
+// 최초 실행 시 인증 상태 확인
+function initializePasswordLock() {
+
+  const isRemembered =
+    localStorage.getItem(APP_REMEMBER_KEY) === "1";
+
+  const isAuthenticated =
+    sessionStorage.getItem(APP_SESSION_KEY) === "1";
+
+  if (isRemembered || isAuthenticated) {
+
+    openPasswordProgram();
+    return;
+
+  }
+
+  document.getElementById("unlockPassword").focus();
+
+}
+
+// Enter 키로 비밀번호 확인
+document.addEventListener("DOMContentLoaded", function() {
+
+  const passwordInput =
+    document.getElementById("unlockPassword");
+
+  passwordInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+      unlockApp();
+    }
+
+  });
+
+  initializePasswordLock();
+
+});
 
 </script>
 
