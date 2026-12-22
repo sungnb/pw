@@ -737,6 +737,64 @@ body.dark .entry-page .form-group textarea:not(:placeholder-shown) {
 
 <body>
 
+<!-- 비밀번호 잠금 화면 -->
+<div id="lockScreen" style="
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:#f4f6f8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:25px;
+">
+
+  <div style="
+    font-size:48px;
+    margin-bottom:25px;
+  ">🔒</div>
+
+  <input
+    type="password"
+    id="unlockPassword"
+    placeholder="비밀번호 입력"
+    style="
+      width:100%;
+      max-width:350px;
+      height:52px;
+      padding:12px;
+      border:2px solid #AEB6BF;
+      border-radius:10px;
+      font-size:18px;
+      text-align:center;
+    "
+  >
+
+  <label style="
+    margin:18px 0;
+    font-size:16px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  ">
+    <input type="checkbox" id="savePassword">
+    이 기기에 비밀번호 저장
+  </label>
+
+  <button onclick="unlockApp()" style="
+    width:100%;
+    max-width:350px;
+    height:50px;
+    background:#18324a;
+    color:white;
+    border-radius:10px;
+    font-size:20px;
+    font-weight:bold;
+  ">확인</button>
+
+</div>
+
 <header class="header">
   <div class="head-inner">
     <button class="icon-btn" onclick="history.back()" aria-label="뒤로가기">‹</button>
