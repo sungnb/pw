@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#18324a">
+<title>비밀번호</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  background: #f4f6f8;
+  color: #253443;
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: #18324a;
+  color: white;
+  padding: calc(env(safe-area-inset-top) + 6px) 12px 10px;
+}
+
+.head-inner {
+  position: relative;
+  max-width: 760px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+}
+
+.brand {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.icon-btn {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #9db2c4;
+  border-radius: 10px;
+  background: #234563;
+  color: white;
+  font-size: 25px;
+}
+
+.header-search {
+  max-width: 700px;
+  margin: 8px auto 0;
+}
+
+.header-search input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #d5dce3;
+  border-radius: 10px;
+  font-size: 16px;
+  background: white;
+}
+
+.container {
+  width: min(100% - 24px, 700px);
+  margin: 0 auto 0;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 0 calc(80px + env(safe-area-inset-bottom));
+}
+
+  /* 사이트 추가 및 수정 화면 */
+.entry-page {
+  padding-top: 18px;
+}
+
+.entry-title {
+  font-size: 23px;
+  font-weight: 800;
+  color: #18324a;
+  margin: 0 0 24px 2px;
+}
+
+.entry-page .form-group {
+  margin-bottom: 19px;
+}
+
+.entry-page .form-group label,
+.info-label,
+.info-value,
+.action-button {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #253443;
+}
+
+.entry-page .form-group input,
+.entry-page .form-group textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border: 5px solid #AEB6BF;
+  border-radius: 9px;
+  background: white;
+  color: #253443;
+  font-size: 16px;
+  font-family: inherit;
+}
+  
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid #cbd5df;
+  border-radius: 9px;
+  background: white;
+  color: #253443;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.entry-page .form-group textarea {
+  height: 48px;
+  min-height: 48px;
+  resize: none;
+  overflow: hidden;
+  appearance: none;
+}
+
+body.dark .entry-title,
+body.dark .entry-page .form-group label {
+  color: #edf3f8;
+}
+
+body.dark .entry-page .form-group input,
+body.dark .entry-page .form-group textarea {
+  background: #253541;
+  border-color: #AEB6BF;
+  color: #edf3f8;
+}
+  
+.search-area {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.search-area input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #d5dce3;
+  border-radius: 10px;
+  font-size: 16px;
+  background: white;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.add-button {
+  background: #18324a;
+  color: white;
+  padding: 0 17px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.count {
+  font-size: 13px;
+  color: #687786;
+  margin: 12px 3px;
+}
+
+.card {
+  background: white;
+  border: 5px solid #AEB6BF;
+  border-radius: 12px;
+  padding: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.06);
+}
+  
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.site-name {
+  font-size: 25px;
+  line-height: 15px;
+  font-weight: 700;
+  color: #18324a;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.action-button {
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #edf1f5;
+  color: #757575;
+  font-size: 20px;
+}
+  
+.card-bottom-actions {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e9ed;
+}
+  
+.info-row {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 15px;
+  color: #253443;
+}
+
+.info-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 20px;
+  font-weight: 800;
+  color: #253443;
+}
+
+.password-value {
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+/* 아이디와 비밀번호 */
+.side-value-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.side-value-row .info-label {
+  flex-shrink: 0;
+}
+
+.side-value-row .info-value {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* 사이트 주소 */
+.site-url-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.site-url-row .info-label {
+  flex-shrink: 0;
+}
+
+.site-url-row .info-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: left;
+  text-overflow: clip;
+}
+
+.site-url-row .info-value a {
+  display: block;
+  color: #253443;
+  text-decoration: none !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.copy-button {
+  margin-left: 7px;
+  padding: 3px 8px;
+  background: #edf1f5;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #34495e;
+  flex-shrink: 0;
+}
+
+.password-value {
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+
+.memo-value {
+  color: #536577;
+}
+
+.empty {
+  text-align: center;
+  padding: 45px 10px;
+  color: #89939d;
+}
+
+.loading {
+  text-align: center;
+  padding: 50px 10px;
+  color: #687786;
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #263b4e;
+  color: white;
+  padding: 11px 20px;
+  border-radius: 25px;
+  font-size: 14px;
+  display: none;
+  z-index: 200;
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .site-name {
+    font-size: 25px;
+    line-height: 15px;
+  }
+
+  .card {
+    padding: 8px;
+  }
+
+  .info-row {
+    font-size: 20px;
+    line-height: 15px;
+  }
+}
+
+/* 하단 고정 영역 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  height: 50px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #18324a;
+  border: none;
+  position: fixed;
+}
+
+.bottom-bar button {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 50%;
+  height: 50px;
+  padding: 0;
+  margin: 0;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: white;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bottom-bar button:active {
+  background: transparent !important;
+}
+
+.bottom-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 50px;
+  background: #8b969f;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+ 
+/* =========================
+   설정 창 - 밝은 화면
+========================= */
+
+.record-settings-panel {
+  display: none;
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: 235px;
+  padding: 12px;
+  z-index: 2100;
+  background: #ffffff;
+  border: 1px solid #d5dce5;
+  border-radius: 16px;
+  box-shadow: 0 14px 35px rgba(0,0,0,.2);
+}
+
+.record-settings-panel.show {
+  display: block;
+}
+
+.record-theme-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.record-theme-btn,
+.record-font-btn,
+.record-font-size {
+  height: 42px;
+  border: 1px solid #d5dce5;
+  border-radius: 11px;
+  background: #f1f3f6;
+  color: #26384a;
+  font-weight: bold;
+}
+
+.record-theme-btn {
+  font-size: 14px;
+}
+
+.record-theme-btn.active {
+  border-color: #8d7cf5;
+  background: #e8e2ff;
+  color: #35276d;
+}
+
+.record-font-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  gap: 8px;
+}
+
+.record-font-btn {
+  font-size: 22px;
+}
+
+.record-font-size {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+/* 어두운 화면 설정 창 */
+
+body.dark .record-settings-panel {
+  background: #20242d;
+  border-color: #3a404b;
+}
+
+body.dark .record-theme-btn,
+body.dark .record-font-btn,
+body.dark .record-font-size {
+  background: #171b22;
+  border-color: #363c47;
+  color: white;
+}
+
+body.dark .record-theme-btn.active {
+  border-color: #8d7cf5;
+  background: #302b50;
+  color: white;
+}
+
+/* ID / PW 사용자 지정 드롭다운 */
+.input-dropdown {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.input-dropdown input {
+  flex: 1;
+  width: 0 !important;
+  min-width: 0;
+  padding-right: 12px !important;
+  border-radius: 9px 0 0 9px !important;
+}
+
+.dropdown-arrow {
+  flex-shrink: 0;
+  width: 46px;
+  min-height: 48px;
+  border: 1px solid #cbd5df;
+  border-left: none;
+  border-radius: 0 9px 9px 0;
+  background: #edf1f5;
+  color: #34495e;
+  font-size: 20px;
+}
+
+.dropdown-list {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 210px;
+  overflow-y: auto;
+  z-index: 3000;
+  background: white;
+  border: 1px solid #cbd5df;
+  border-radius: 9px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.15);
+}
+
+.dropdown-list.show {
+  display: block;
+}
+
+.dropdown-option {
+  padding: 12px;
+  font-size: 16px;
+  border-bottom: 1px solid #edf1f5;
+  color: #253443;
+  cursor: pointer;
+}
+
+.dropdown-option:last-child {
+  border-bottom: none;
+}
+
+.dropdown-option:active {
+  background: #e6edf4;
+}
+
+body.dark .dropdown-arrow {
+  background: #253541;
+  border-color: #526575;
+  color: white;
+}
+
+body.dark .dropdown-list {
+  background: #202a34;
+  border-color: #526575;
+}
+
+body.dark .dropdown-option {
+  color: #edf3f8;
+  border-color: #3a4855;
+}
+  
+/* 입력 화면 저장 버튼 */
+.entry-save-button {
+  width: 100%;
+  height: 48px;
+  margin-top: 5px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  background: #287F83;
+  color: white;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+  /* 어두운 화면 - 목록 및 추가·수정 화면 */
+
+body.dark {
+  background: #171b22;
+  color: #edf3f8;
+}
+
+body.dark .container {
+  color: #edf3f8;
+}
+
+body.dark .card {
+  background: #253541;
+  box-shadow: 0 2px 6px rgba(0,0,0,.3);
+}
+
+body.dark .site-name {
+  color: #edf3f8;
+}
+
+body.dark .info-label {
+  color: #b0bdc9;
+}
+
+body.dark .info-value {
+  color: #edf3f8;
+}
+
+body.dark .memo-value {
+  color: #c0ccd6;
+}
+
+body.dark .action-button,
+body.dark .copy-button {
+  background: #3a4b5a;
+  color: #edf3f8;
+}
+
+body.dark .card-bottom-actions {
+  border-top-color: #465866;
+}
+
+body.dark .count {
+  color: #b0bdc9;
+}
+
+body.dark .search-area input,
+body.dark .header-search input {
+  background: #253541;
+  border-color: #526575;
+  color: #edf3f8;
+}
+
+body.dark .empty,
+body.dark .loading {
+  color: #b0bdc9;
+}
+
+body.dark .entry-page .form-group input,
+body.dark .entry-page .form-group textarea {
+  background: #253541;
+  border-color: #526575;
+  color: #edf3f8;
+}
+
+body.dark .entry-page .form-group label {
+  color: #edf3f8;
+}
+
+body.dark .site-url-row .info-value a {
+  color: #80bfff;
+}
+
+/* 우측 스크롤 막대 숨기기 */
+.container {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.container::-webkit-scrollbar {
+  display: none;
+}
+
+/* 항목 이름만 회색 */
+body:not(.dark) .side-value-row .info-label,
+body:not(.dark) .site-url-row .info-label {
+  color: #757575 !important;
+}
+
+/* 항목 내용은 검정 */
+body:not(.dark) .side-value-row .info-value {
+  color: #000000 !important;
+}
+
+/* 사이트 주소 링크 색상 */
+body:not(.dark) .site-url-row .info-value a {
+  color: #2675b9 !important;
+  text-decoration: none !important;
+}
+
+/* 내용이 입력된 항목 표시 */
+.entry-page .form-group input:not(:placeholder-shown),
+.entry-page .form-group textarea:not(:placeholder-shown) {
+  background: #E2F0E9;
+  border-color: #2E8B75;
+  color: #253443;
+}
+
+/* 어두운 화면 */
+body.dark .entry-page .form-group input:not(:placeholder-shown),
+body.dark .entry-page .form-group textarea:not(:placeholder-shown) {
+  background: #29483D;
+  border-color: #2E8B75;
+  color: #edf3f8;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="head-inner">
+    <button class="icon-btn" onclick="history.back()" aria-label="뒤로가기">‹</button>
+
+   <div class="header-search">
+  <input type="search" id="searchInput" placeholder="사이트 검색" oninput="renderList()">
+</div>
+
+   <button class="icon-btn" onclick="openSettings()" aria-label="설정">⚙</button>
+<div class="brand" id="headerBrand" style="display:none;">비밀 번호</div>
+<div class="record-settings-panel" id="settingsPanel">
+
+  <div class="record-theme-row">
+    <button type="button" class="record-theme-btn" id="lightTheme">
+      ☀ 밝게
+    </button>
+
+    <button type="button" class="record-theme-btn" id="darkTheme">
+      🌙 어둡게
+    </button>
+  </div>
+
+  <div class="record-font-row">
+    <button type="button" class="record-font-btn" id="fontMinus">−</button>
+
+    <div class="record-font-size" id="fontSizeDisplay">100%</div>
+
+    <button type="button" class="record-font-btn" id="fontPlus">＋</button>
+  </div>
+
+</div>
+  </div>
+</header>
+
+<main class="container" id="mainPage">
+
+  <div class="count" id="count">불러오는 중...</div>
+
+  <div id="list">
+    <div class="loading">기록을 불러오고 있습니다.</div>
+  </div>
+
+</main>
+
+<!-- 사이트 추가 및 수정 화면 -->
+<main class="container entry-page" id="entryPage" style="display:none;">
+
+  <div class="form-group">
+    <label>사이트</label>
+    <input id="siteInput" type="text" placeholder="필수: 사이트 명">
+  </div>
+
+ <div class="form-group">
+  <label>아이디(ID)</label>
+
+  <div class="input-dropdown">
+    <input
+      id="idInput"
+      type="text"
+      placeholder="필수: ID"
+      autocomplete="off">
+
+    <button type="button"
+      class="dropdown-arrow"
+      onclick="toggleDropdown('id')">▼</button>
+
+    <div class="dropdown-list" id="idDropdown"></div>
+  </div>
+</div>
+  
+ <div class="form-group">
+  <label>비번(PW)</label>
+
+  <div class="input-dropdown">
+    <input
+      id="passwordInput"
+      type="text"
+      placeholder="필수: PW"
+      autocomplete="off">
+
+    <button type="button"
+      class="dropdown-arrow"
+      onclick="toggleDropdown('password')">▼</button>
+
+    <div class="dropdown-list" id="passwordDropdown"></div>
+  </div>
+</div>
+
+ <div class="form-group">
+  <label>비고</label>
+  <input id="memoInput" type="text" placeholder="선택 사항">
+</div>
+
+    <div class="form-group">
+    <label>사이트 주소</label>
+    <input id="siteUrlInput" type="url" placeholder="선택 사항">
+  </div>
+
+  <button type="button" class="entry-save-button"
+    onclick="saveRecord()">저장</button>
+
+</main>
+
+<div class="bottom-bar">
+<button id="primaryBottomButton"
+    onclick="openAdd()">추가</button>
+
+<button id="secondaryBottomButton"
+    onclick="showMainList()">확인</button>
+
+<div class="bottom-line"></div>
+
+</div>
+  
+<div class="toast" id="toast"></div>
+
+<script>
+
+// 구글 Apps Script 주소
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyfk9wJgWoID7v5UA6rKJDHS9oCicEJfNn5oA0nY-KuzC8As_yUWryvo8jVaaerKwQg/exec";
+
+// 전체 데이터
+let records = [];
+
+// 수정 중인 행
+let editingRow = null;
+
+// 아이디 및 비밀번호 추천 목록
+let idOptions = [];
+let passwordOptions = [];
+
+// 드롭다운 표시
+function toggleDropdown(type) {
+
+  const list = document.getElementById(
+    type === "id" ? "idDropdown" : "passwordDropdown"
+  );
+
+  const options = type === "id" ? idOptions : passwordOptions;
+
+  document.querySelectorAll(".dropdown-list").forEach(item => {
+    if (item !== list) item.classList.remove("show");
+  });
+
+  if (list.classList.contains("show")) {
+    list.classList.remove("show");
+    return;
+  }
+
+  list.innerHTML = options.length
+    ? options.map(value => `
+        <div class="dropdown-option"
+          onclick="selectDropdownValue('${type}', this)"
+          data-value="${escapehtml(value)}">
+          ${escapehtml(value)}
+        </div>
+      `).join("")
+    : '<div class="dropdown-option">저장된 목록이 없습니다.</div>';
+
+  list.classList.add("show");
+}
+
+// 드롭다운 항목 선택
+function selectDropdownValue(type, element) {
+
+  const input = document.getElementById(
+    type === "id" ? "idInput" : "passwordInput"
+  );
+
+  input.value = element.dataset.value;
+
+  document.querySelectorAll(".dropdown-list").forEach(item => {
+    item.classList.remove("show");
+  });
+}
+
+// 바깥쪽 클릭 시 닫기
+document.addEventListener("click", function(event) {
+
+  if (!event.target.closest(".input-dropdown")) {
+    document.querySelectorAll(".dropdown-list").forEach(item => {
+      item.classList.remove("show");
+    });
+  }
+
+});
+  
+// JSONP 요청
+function request(params) {
+
+  return new Promise((resolve, reject) => {
+
+    const callback =
+      "passwordCallback_" +
+      Date.now() + "_" +
+      Math.floor(Math.random() * 100000);
+
+    const script = document.createElement("script");
+
+    const query = new URLSearchParams({
+      ...params,
+      callback: callback
+    });
+
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error("서버 응답 시간이 초과되었습니다."));
+    }, 15000);
+
+    function cleanup() {
+      clearTimeout(timeout);
+      delete window[callback];
+      script.remove();
+    }
+
+    window[callback] = function(result) {
+      cleanup();
+      resolve(result);
+    };
+
+    script.onerror = function() {
+      cleanup();
+      reject(new Error("서버 연결에 실패했습니다."));
+    };
+
+    script.src = SCRIPT_URL + "?" + query.toString();
+
+    document.body.appendChild(script);
+
+  });
+}
+
+// 데이터 불러오기
+async function loadData() {
+
+ document.getElementById("list").innerHTML =
+    '<div class="loading">기록을 불러오고 있습니다.</div>';
+
+  try {
+
+    const result = await request({
+      action: "list"
+    });
+
+    if (!result.success) {
+      throw new Error(result.message);
+    }
+
+    records = result.data || [];
+
+// 아이디 추천 목록
+idOptions = result.idOptions || [];
+
+// 비밀번호 추천 목록
+passwordOptions = result.passwordOptions || [];
+
+renderList();
+
+  } catch (error) {
+
+    document.getElementById("list").innerHTML =
+      '<div class="empty">데이터를 불러오지 못했습니다.<br>' +
+      escapehtml(error.message) + '</div>';
+
+    document.getElementById("count").textContent =
+      "연결 오류";
+
+  }
+}
+
+// html 특수문자 처리
+function escapehtml(value) {
+
+  return String(value ?? "").replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char];
+  });
+
+}
+
+
+
+// 목록 표시
+function renderList() {
+
+  const keyword =
+    document.getElementById("searchInput").value
+      .trim().toLowerCase();
+
+  const filtered = records
+    .filter(item => {
+      return [
+        item.site,
+        item.id,
+        item.password,
+        item.memo,
+        item.siteUrl
+      ].some(value =>
+        String(value || "").toLowerCase().includes(keyword)
+      );
+    })
+    .sort((a, b) =>
+      String(a.site || "").localeCompare(
+        String(b.site || ""), "ko"
+      )
+    );
+
+  document.getElementById("count").textContent =
+    "전체 " + records.length + "개 · 검색 " +
+    filtered.length + "개";
+
+  if (filtered.length === 0) {
+    document.getElementById("list").innerHTML =
+      '<div class="empty">기록이 없습니다.</div>';
+    return;
+  }
+
+  document.getElementById("list").innerHTML =
+    filtered.map(item => {
+
+      return `
+        <div class="card">
+
+          <div class="card-top">
+            <div class="site-name">
+              ${escapehtml(item.site)}
+            </div>
+          </div>
+
+          ${makeInfo("아이디", item.id, "id")}
+
+          ${makePassword(item)}
+
+          ${item.memo ? makeInfo("비고", item.memo, "memo") : ""}
+
+          ${item.siteUrl ? makeInfo("사이트", item.siteUrl, "siteUrl") : ""}
+          <div class="card-bottom-actions">
+
+            <button class="action-button"
+              onclick="openEdit(${item.row})">
+              ✏️ 수정
+            </button>
+
+            <button class="action-button"
+              onclick="deleteRecord(${item.row})">
+              🗑️ 삭제
+            </button>
+
+          </div>
+
+        </div>
+      `;
+
+    }).join("");
+}
+
+// 일반 정보 행
+function makeInfo(label, value, type) {
+
+  if (!value) return "";
+
+  let displayValue = escapehtml(value);
+
+  if (type === "siteUrl") {
+
+    const url = /^https?:\/\//i.test(String(value))
+      ? String(value)
+      : "https://" + String(value);
+
+    displayValue = `
+  <a href="${escapehtml(url)}"
+     target="_blank"
+     rel="noopener noreferrer"
+     style="text-decoration:none;">
+    ${escapehtml(value)}
+  </a>
+`;
+
+    return `
+      <div class="info-row site-url-row">
+        <div class="info-label">${label}</div>
+        <div class="info-value">${displayValue}</div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="info-row side-value-row ${type === "memo" ? "memo-row" : ""}">
+  <div class="info-label">${label}</div>
+  <div class="info-value">${displayValue}</div>
+</div>
+  `;
+}
+
+// 비밀번호 항상 실제 내용 표시
+function makePassword(item) {
+
+  if (!item.password) return "";
+
+  return `
+    <div class="info-row side-value-row">
+      <div class="info-label">비번</div>
+      <div class="info-value password-value">
+        ${escapehtml(item.password)}
+      </div>
+    </div>
+  `;
+}
+
+// 비밀번호 표시/숨김
+function togglePassword(row, password) {
+
+  const element =
+    document.getElementById("password-" + row);
+
+  if (!element) return;
+
+  const button = element.parentElement.querySelector(".copy-button");
+
+  if (element.dataset.visible === "true") {
+
+    element.textContent = "••••••••";
+    element.dataset.visible = "false";
+    button.textContent = "보기";
+
+  } else {
+
+    element.textContent = password;
+    element.dataset.visible = "true";
+    button.textContent = "숨김";
+
+  }
+
+}
+
+// 복사
+async function copyText(value) {
+
+  try {
+
+    await navigator.clipboard.writeText(value);
+    showToast("복사되었습니다.");
+
+  } catch (error) {
+
+    const textarea = document.createElement("textarea");
+    textarea.value = value;
+    document.body.appendChild(textarea);
+    textarea.select();
+
+    const success = document.execCommand("copy");
+    textarea.remove();
+
+    showToast(success ? "복사되었습니다." : "복사에 실패했습니다.");
+
+  }
+
+}
+
+// 하단 버튼 초기 동작
+function handlePrimaryAction() {
+  openAdd();
+}
+
+function handleSecondaryAction() {
+  showMainList();
+}
+  
+// 추가 화면
+function openAdd() {
+
+  editingRow = null;
+
+  clearForm();
+
+  showEntryPage();
+
+}
+
+// 수정 화면
+function openEdit(row) {
+
+  const item = records.find(record => record.row === row);
+
+  if (!item) return;
+
+  editingRow = row;
+
+  document.getElementById("siteInput").value =
+    item.site || "";
+
+  document.getElementById("idInput").value =
+    item.id || "";
+
+  document.getElementById("passwordInput").value =
+    item.password || "";
+
+  document.getElementById("memoInput").value =
+    item.memo || "";
+
+  document.getElementById("siteUrlInput").value =
+    item.siteUrl || "";
+
+  showEntryPage();
+
+}
+
+// 입력 화면 표시
+function showEntryPage() {
+
+  document.getElementById("mainPage").style.display = "none";
+ document.getElementById("entryPage").style.display = "block";
+ document.getElementById("headerBrand").style.display = "block";
+ document.getElementById("searchInput").parentElement.style.display =
+  "none";
+
+document.querySelector(".bottom-bar").classList.add("entry-mode");
+document.getElementById("entryPage").scrollTop = 0;
+document.getElementById("primaryBottomButton").onclick = saveRecord;
+document.getElementById("secondaryBottomButton").onclick = showMainList;
+}
+  
+// 목록 화면 표시
+function showMainList() {
+
+  document.getElementById("entryPage").style.display = "none";
+  document.getElementById("mainPage").style.display = "block";
+  document.getElementById("headerBrand").style.display = "none";
+  document.getElementById("searchInput").parentElement.style.display =
+  "block";
+
+  document.querySelector(".bottom-bar").classList.remove("entry-mode");
+
+  document.getElementById("primaryBottomButton").textContent =
+    "추가";
+
+  document.getElementById("secondaryBottomButton").textContent =
+    "확인";
+
+  document.getElementById("primaryBottomButton").onclick =
+    openAdd;
+
+  document.getElementById("secondaryBottomButton").onclick =
+    showMainList;
+
+  editingRow = null;
+
+}
+
+// 입력창 초기화
+function clearForm() {
+
+  document.getElementById("siteInput").value = "";
+  document.getElementById("idInput").value = "";
+  document.getElementById("passwordInput").value = "";
+  document.getElementById("memoInput").value = "";
+  document.getElementById("siteUrlInput").value = "";
+
+}
+
+// 추가 및 수정 저장
+async function saveRecord() {
+
+  const site =
+    document.getElementById("siteInput").value.trim();
+
+  const id =
+    document.getElementById("idInput").value.trim();
+
+  const password =
+    document.getElementById("passwordInput").value.trim();
+
+  const memo =
+    document.getElementById("memoInput").value.trim();
+
+  const siteUrl =
+    document.getElementById("siteUrlInput").value.trim();
+
+  if (!site) {
+    alert("사이트 명을 입력해 주세요.");
+    document.getElementById("siteInput").focus();
+    return;
+  }
+
+  if (!id) {
+    alert("아이디(ID)를 입력해 주세요.");
+    document.getElementById("idInput").focus();
+    return;
+  }
+
+  if (!password) {
+    alert("비번(PW)을 입력해 주세요.");
+    document.getElementById("passwordInput").focus();
+    return;
+  }
+
+  const params = {
+    action: editingRow ? "update" : "add",
+    site: site,
+    id: id,
+    password: password,
+    memo: memo,
+    siteUrl: siteUrl
+  };
+
+  if (editingRow) {
+    params.row = editingRow;
+  }
+
+ const button =
+  document.querySelector(".entry-save-button");
+
+button.disabled = true;
+button.textContent = "저장 중...";
+
+  try {
+
+    const result = await request(params);
+
+    if (!result.success) {
+      throw new Error(result.message);
+    }
+
+    showToast(result.message);
+
+    await loadData();
+
+    showMainList();
+
+  } catch (error) {
+
+    alert(error.message);
+
+  } finally {
+
+    button.disabled = false;
+
+    if (document.getElementById("entryPage").style.display !== "none") {
+      button.textContent = "저장";
+    }
+
+  }
+
+}
+
+// 삭제
+async function deleteRecord(row) {
+
+  const item = records.find(record => record.row === row);
+
+  if (!item) return;
+
+  if (!confirm(
+    '"' + item.site + '" 기록을 삭제하시겠습니까?'
+  )) return;
+
+  try {
+
+    const result = await request({
+      action: "delete",
+      row: row
+    });
+
+    if (!result.success) {
+      throw new Error(result.message);
+    }
+
+    showToast(result.message);
+
+    await loadData();
+
+  } catch (error) {
+
+    alert(error.message);
+
+  }
+
+}
+
+// 알림
+function showToast(message) {
+
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.style.display = "block";
+
+  setTimeout(() => {
+    toast.style.display = "none";
+  }, 2000);
+
+}
+
+// =========================
+// 설정 기능
+// =========================
+
+const settingsPanel = document.getElementById("settingsPanel");
+const lightTheme = document.getElementById("lightTheme");
+const darkTheme = document.getElementById("darkTheme");
+const fontMinus = document.getElementById("fontMinus");
+const fontPlus = document.getElementById("fontPlus");
+const fontSizeDisplay = document.getElementById("fontSizeDisplay");
+
+let fontSize =
+  Number(localStorage.getItem("passwordFontSize")) || 100;
+
+// 설정 창 열기 / 닫기
+function openSettings() {
+  settingsPanel.classList.toggle("show");
+}
+
+// 화면 테마 적용
+function setTheme(theme) {
+
+  document.body.classList.toggle("dark", theme === "dark");
+
+  lightTheme.classList.toggle("active", theme === "light");
+  darkTheme.classList.toggle("active", theme === "dark");
+
+  localStorage.setItem("passwordTheme", theme);
+}
+
+// 밝게
+lightTheme.addEventListener("click", function() {
+  setTheme("light");
+});
+
+// 어둡게
+darkTheme.addEventListener("click", function() {
+  setTheme("dark");
+});
+
+// 글자 크기 적용
+function updateFontSize() {
+
+  fontSizeDisplay.textContent = fontSize + "%";
+
+  const headerHeight = document.querySelector(".header").offsetHeight;
+  const scale = fontSize / 100;
+
+  document.querySelectorAll(".container").forEach(function(container) {
+    container.style.zoom = fontSize + "%";
+    container.style.marginTop = (headerHeight + 20) / scale + "px";
+  });
+
+  localStorage.setItem("passwordFontSize", fontSize);
+}
+
+// 글자 축소
+fontMinus.addEventListener("click", function() {
+
+  if (fontSize > 80) {
+    fontSize -= 10;
+    updateFontSize();
+  }
+
+});
+
+// 글자 확대
+fontPlus.addEventListener("click", function() {
+
+  if (fontSize < 150) {
+    fontSize += 10;
+    updateFontSize();
+  }
+
+});
+
+// 저장된 설정 불러오기
+setTheme(localStorage.getItem("passwordTheme") || "light");
+updateFontSize();
+
+// 최초 실행
+document.addEventListener("DOMContentLoaded", loadData);
+
+</script>
+
+</body>
+</html>
