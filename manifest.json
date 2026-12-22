@@ -1,0 +1,15 @@
+{
+  "name": "비밀번호",
+  "short_name": "비밀번호",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#18324a",
+  "theme_color": "#18324a",
+  "icons": [
+    {
+      "src": "비밀번호192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
